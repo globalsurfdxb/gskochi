@@ -85,11 +85,14 @@ test("apply for a role with a CV", async ({ page }) => {
   expect(Buffer.from(message!.attachments![0]!.content, "base64").equals(files.pdf)).toBe(true);
 });
 
-test("a CV of exactly 5 MB is accepted", async ({ page }) => {
+test("a CV of exactly 4 MB is accepted, and a larger one is refused", async ({ page }) => {
   const email = address("large");
   await page.goto("/careers?role=hr#apply");
   await fillApplication(page, email);
-  const buffer = Buffer.concat([files.pdf, Buffer.alloc(5 * 1024 * 1024 - files.pdf.length)]);
+  const buffer = Buffer.concat([files.pdf, Buffer.alloc(4 * 1024 * 1024 - files.pdf.length)]);
+  const tooLarge = Buffer.concat([buffer, Buffer.alloc(1)]);
+  await page.getByLabel("CV file").setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: tooLarge });
+  await expect(page.getByText("This file is over 4 MB. Choose a smaller one.")).toBeVisible();
   await page.getByLabel("CV file").setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer });
   await page.getByRole("button", { name: "Submit application" }).click();
   await expect(page.getByRole("heading", { name: "Application received" })).toBeVisible();
@@ -131,7 +134,10 @@ test("open an event and use the photo viewer", async ({ page }) => {
   await expect(viewer.getByText("Onam, 2 of 3")).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(viewer.getByText("Onam, 3 of 3")).toBeVisible();
-  const stage = (await viewer.getByRole("img").first().boundingBox())!;
+  // Wait for the photo to download, or it has no size to swipe across.
+  const shown = viewer.getByRole("img", { name: "Nilavilakku" });
+  await expect.poll(async () => (await shown.boundingBox())?.width ?? 0).toBeGreaterThan(100);
+  const stage = (await shown.boundingBox())!;
   const y = stage.y + stage.height / 3;
   await page.mouse.move(stage.x + stage.width * 0.3, y);
   await page.mouse.down();

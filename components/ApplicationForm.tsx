@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { applicationRoles, futureRole } from "@/content/jobs";
-import { applicationSchema, cvSchema, experienceOptions, noticeOptions, withoutError } from "@/lib/schemas";
+import { applicationSchema, CV_MAX_MB, cvSchema, experienceOptions, noticeOptions, withoutError } from "@/lib/schemas";
 import { APPLY_EVENT } from "./ApplyLink";
 import { Field, FieldError, FormMessage, Honeypot } from "./FormParts";
 import { useSendForm } from "./useSendForm";
@@ -128,7 +128,7 @@ export function ApplicationForm({ role }: { role: string }) {
           <small id="cv-hint" className="text-[14px] text-soft">
             {cv
               ? `${Math.max(1, Math.round(cv.size / 1024))} KB. Choose again to replace it.`
-              : "PDF, DOC or DOCX, up to 5 MB"}
+              : `PDF, DOC or DOCX, up to ${CV_MAX_MB} MB`}
           </small>
           <input
             type="file"

@@ -45,7 +45,7 @@ The site needs a server that runs Node.js; it cannot be exported as static files
 
 Things to check on the host:
 
-- **Upload size.** Allow request bodies of at least 6 MB, for example `client_max_body_size 6m;` in nginx. Vercel accepts 4.5 MB per request by default, so 5 MB CVs would fail there without a change to the upload method.
+- **Upload size.** CVs can be up to 4 MB, because Vercel refuses requests over 4.5 MB. Any other host must allow request bodies of at least 5 MB. To change the limit, edit `CV_MAX_MB` in `lib/schemas.ts`.
 - **Rate limiting** is counted in one server's memory. With several servers or serverless functions, use a shared store in `lib/rate-limit.ts`.
 
 ## Change the content

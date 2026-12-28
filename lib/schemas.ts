@@ -8,7 +8,9 @@ z.config({ jitless: true });
 export const experienceOptions = ["Fresher", "Under 1 year", "1–3 years", "3–5 years", "5–8 years", "Over 8 years"] as const;
 export const noticeOptions = ["Available now", "15 days", "30 days", "60 days", "90 days"] as const;
 
-export const CV_MAX_BYTES = 5 * 1024 * 1024;
+// Vercel refuses requests over 4.5 MB, so keep this at 4 there.
+export const CV_MAX_MB = 4;
+export const CV_MAX_BYTES = CV_MAX_MB * 1024 * 1024;
 
 /** One line of text: line breaks and repeated spaces are removed, which also keeps email headers safe. */
 const line = (required: string, max = 120) =>
@@ -67,7 +69,7 @@ export const applicationSchema = z.object({
 export const cvSchema = z
   .custom<File>((value) => value instanceof File && value.size > 0, "Add your CV to apply.")
   .refine((file) => /\.(pdf|docx?)$/i.test(file.name), "Choose a PDF, DOC or DOCX file.")
-  .refine((file) => file.size <= CV_MAX_BYTES, "This file is over 5 MB. Choose a smaller one.");
+  .refine((file) => file.size <= CV_MAX_BYTES, `This file is over ${CV_MAX_MB} MB. Choose a smaller one.`);
 
 export type FieldErrors = Record<string, string>;
 
