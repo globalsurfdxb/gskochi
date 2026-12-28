@@ -1,9 +1,14 @@
 import type { Topic } from "./types";
 
+// Vercel supplies its own production address, used until NEXT_PUBLIC_SITE_URL is set.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+
 export const site = {
   name: "Global Surf IT Kochi",
   legalName: "Global Surf IT Pvt Ltd",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: siteUrl.replace(/\/$/, ""),
   phone: { label: "+91 70126 05646", href: "tel:+917012605646" },
   email: "careers@gs-it.ae",
   mapUrl:
