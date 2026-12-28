@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f4f1ee;
+  --color-card: #ffffff;
+  --color-ink: #17191d;
+  --color-soft: #54575e;
+  --color-line: #dcd7d1;
+  --color-gs-it: #114a9f;
+  --color-gs-it-dark: #0b3677;
+  --color-gs-it-tint: #e8eef8;
+  --color-gs-digital: #e63e31;
+  --color-gs-security: #9ccb3b;
+  --color-gs-av: #21a98f;
+  --color-photo: #ddd6ce;
+  --color-field: #faf8f6;
+  --color-field-line: #8b8781;
+  --color-error: #b3261e;
+  --color-viewer: #0b0f17;
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --radius-panel: clamp(14px, 1.6vw, 22px);
+  --spacing-gutter: clamp(12px, 2vw, 28px);
+  --spacing-panel-x: clamp(20px, 4.4vw, 64px);
+  --spacing-panel-y: clamp(28px, 5vw, 76px);
+  --spacing-column: clamp(24px, 5vw, 80px);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  * {
+    min-width: 0;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font: 400 17px/1.6 var(--font-sans);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    font-variation-settings: "opsz" 14;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(36px, 4.5vw, 80px);
+  }
+  h2 {
+    font-size: clamp(30px, 3.7vw, 50px);
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  p {
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--color-gs-it);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gs-it);
+    outline-offset: 3px;
+  }
+  h1:focus,
+  h2:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--color-card);
+    border-radius: var(--radius-panel);
+    padding: var(--spacing-panel-y) var(--spacing-panel-x);
+  }
+  .panel-blue {
+    background: var(--color-gs-it);
+    color: #fff;
+  }
+  .panel-blue :focus-visible,
+  .hero :focus-visible,
+  .viewer :focus-visible {
+    outline-color: #fff;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    border: 1px solid var(--color-gs-it);
+    border-radius: 99px;
+    background: var(--color-gs-it);
+    color: #fff;
+    font: 500 16px var(--font-sans);
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--color-gs-it-dark);
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-gs-it);
+  }
+  .btn-light:hover {
+    background: var(--color-gs-it-tint);
+  }
+  .panel-blue .btn {
+    border-color: #fff;
+  }
+  .btn-hero {
+    background: none;
+    border-color: #fff;
+  }
+  .btn-hero:hover {
+    background: #ffffff26;
+  }
+
+  /* Page titles always sit on two lines, from 320px to 1920px. */
+  .page-title {
+    font-size: clamp(22px, min(7.1vw, 1.5vw + 26px), 66px);
+  }
+  .page-title-hero {
+    font-size: clamp(20px, min(6.8vw, 2.6vw + 24px), 80px);
+  }
+  .page-title span,
+  .page-title-hero span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* Phone and tablet menu. Older browsers open and close it without the slide. */
+  .slide-menu {
+    width: min(84vw, 360px);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-card);
+    color: var(--color-ink);
+    border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+    transform: translateX(100%);
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0, 0, 1),
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+  .slide-menu::backdrop {
+    background: #0a102080;
+    opacity: 0;
+    transition:
+      opacity 0.32s,
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+  .slide-menu[open] {
+    transform: none;
+  }
+  .slide-menu[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .slide-menu[open] {
+      transform: translateX(100%);
+    }
+    .slide-menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Company logos scale together through --k, set by the parent. */
+  .company-logo {
+    display: block;
+    flex: none;
+    width: calc(var(--w) * var(--k, 1px));
+    height: calc(var(--h) * var(--k, 1px));
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 18px;
+  }
+  .form > * {
+    grid-column: 1 / -1;
+  }
+  .form > .half {
+    grid-column: span 1;
+  }
+  @media (max-width: 480px) {
+    .form > .half {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .field small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-soft);
+  }
+  .control {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-field-line);
+    border-radius: 10px;
+    background: var(--color-field);
+    color: var(--color-ink);
+    font: 400 16px/1.5 var(--font-sans);
+  }
+  .control[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+  textarea.control {
+    min-height: 150px;
+    resize: vertical;
+  }
+  .field-error {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-error);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The Contact button in the header, used from 761px up. */
+@utility btn-nav {
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid var(--color-gs-it);
+  border-radius: 99px;
+  background: var(--color-gs-it);
+  font: 500 16px var(--font-sans);
+  &,
+  &[aria-current] {
+    color: #fff;
+    font-weight: 500;
+  }
+  &:hover {
+    background: var(--color-gs-it-dark);
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+test-results/
+playwright-report/
+# original hand-over bundle
+/kochi-website-conversion/
+/kochi-website-conversion.zip
