@@ -23,10 +23,12 @@ export default defineConfig({
   ],
   webServer: [
     { command: "node tests/e2e/mail-server.mjs", url: "http://localhost:4301/", reuseExistingServer: false },
+    { command: "node tests/e2e/instagram-server.mjs", url: "http://localhost:4302/", reuseExistingServer: false },
     {
-      // Needs "npm run build" first.
-      command: "npx next start -p 4300",
+      // Builds with the stand-in reels. Run "npm run build" again before "npm start".
+      command: "npx next build && npx next start -p 4300",
       url,
+      timeout: 180_000,
       reuseExistingServer: false,
       env: {
         EMAIL_PROVIDER: "resend",
@@ -34,6 +36,9 @@ export default defineConfig({
         RESEND_API_URL: "http://localhost:4301/emails",
         EMAIL_FROM: "Website <website@example.com>",
         RATE_LIMIT_MAX: "1000",
+        INSTAGRAM_API_URL: "http://localhost:4302",
+        INSTAGRAM_ACCOUNT_ID: "100",
+        INSTAGRAM_ACCESS_TOKEN: "test-token",
       },
     },
   ],

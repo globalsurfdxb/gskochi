@@ -173,6 +173,27 @@ test("page titles sit on two lines from 320px to 1920px", async ({ page }) => {
   }
 });
 
+for (const path of ["/", "/gallery"]) test(`latest reels on ${path} show covers and open on Instagram`, async ({ page, request }) => {
+  await page.goto(path);
+  const reels = page.getByRole("link", { name: "watch this reel on Instagram" });
+  await expect(reels).toHaveCount(4);
+  await expect(reels.first()).toHaveAttribute("href", "https://www.instagram.com/reel/test1/");
+  await expect(reels.first()).toContainText("19 August 2026");
+  for (const reel of await reels.all()) {
+    await reel.scrollIntoViewIfNeeded();
+    await expect.poll(() => reel.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(await page.content()).not.toContain("test-token");
+  expect((await request.get("/reels/999/cover")).status()).toBe(404);
+});
+
+test("footer links to Instagram and LinkedIn", async ({ page }) => {
+  await page.goto("/careers");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\//);
+  await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /^https:\/\/www\.linkedin\.com\/company\//);
+});
+
 test("unknown pages show the 404 page", async ({ page }) => {
   for (const path of ["/nothing-here", "/gallery/nothing-here"]) {
     expect((await page.goto(path))?.status()).toBe(404);

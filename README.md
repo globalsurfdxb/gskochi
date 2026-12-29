@@ -30,7 +30,7 @@ If `npm install` reports a permission error for `~/.npm`, some cache files belon
 | `npm run lint` | ESLint |
 | `npm test` | Form rules, CV checks, rate limit, gallery layout |
 | `npm run build` | Production build |
-| `npm run test:e2e` | Main journeys and accessibility, in Google Chrome. Run the build first. No real email is sent. |
+| `npm run test:e2e` | Main journeys and accessibility, in Google Chrome. Builds the site with test reels first, so run `npm run build` again before `npm start`. No real email is sent. |
 
 To test in the Safari and Firefox engines as well, run `npx playwright install webkit firefox`, then `ALL_BROWSERS=1 npm run test:e2e`.
 
@@ -57,7 +57,7 @@ Everything editable is in `content/`. TypeScript reports missing or misspelt fie
 | `jobs.ts` | Open roles and where applications go |
 | `events.ts` | Gallery events and photos |
 | `companies.ts` | The four group companies |
-| `site.ts` | Address, phone, emails, figures, teams, contact topics, footer note |
+| `site.ts` | Address, phone, emails, figures, teams, contact topics, social links, reels wording, footer note |
 
 ### Add a job
 
@@ -91,6 +91,16 @@ npm run compress-video -- path/to/new-video.mp4
 ```
 
 Then replace `media/office/banner.jpg` with the first frame, and set `imageNote` to `""` in `content/site.ts` once no 3D images are left. The pictures shown when a page is shared are in `public/og/` (1200 × 630).
+
+### Instagram reels
+
+The home and gallery pages show the four newest videos from one Instagram account, checked about once an hour. The section stays hidden until it is connected and has at least three videos.
+
+1. The Instagram account must be a professional one, in a Meta business portfolio.
+2. In a Meta app owned by that portfolio, set up Instagram with Unified Login and the `instagram_basic` permission, then generate an access token.
+3. Set `INSTAGRAM_ACCOUNT_ID` and `INSTAGRAM_ACCESS_TOKEN` on the host and deploy again.
+
+If the token expires, pages keep the last reels until the next deploy, then the section is hidden. The server log says "Instagram answered" with the error number. To change accounts, set both variables again and edit `social` and `reelsSection` in `content/site.ts`.
 
 ## Forms and privacy
 

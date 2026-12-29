@@ -1,5 +1,6 @@
 import { EventGrid } from "@/components/EventGrid";
 import { GalleryHead } from "@/components/GalleryHead";
+import { Reels } from "@/components/Reels";
 import { events } from "@/content/events";
 import { ogImage, pageMetadata } from "@/lib/metadata";
 
@@ -26,6 +27,7 @@ export default function GalleryPage() {
           photoCount: photos.length,
         }))}
       />
+      <Reels />
     </>
   );
 }

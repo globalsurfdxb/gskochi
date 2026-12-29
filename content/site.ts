@@ -27,6 +27,18 @@ export const site = {
     "The office video and all office and event images are 3D visualisations, shown until real footage is added.",
 };
 
+/** GS Digital's pages, used until the Kochi office has its own. */
+export const social = {
+  instagram: "https://www.instagram.com/globalsurf.digital/",
+  linkedin: "https://www.linkedin.com/company/globalsurfdigital",
+};
+
+/** Words above the reels on the home and gallery pages. Update them when the Instagram account changes. */
+export const reelsSection = {
+  title: "Our latest reels",
+  text: "Short videos from GS Digital’s Instagram.",
+};
+
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CompanyGrid } from "@/components/CompanyGrid";
 import { Hero } from "@/components/Hero";
+import { Reels } from "@/components/Reels";
 import { PhotoWithBluePanel, SectionHead, TextWithPhoto } from "@/components/Sections";
 import { Stats } from "@/components/Stats";
 import { ogImage, pageMetadata } from "@/lib/metadata";
@@ -64,6 +65,7 @@ export default function HomePage() {
         Every quarter we get everyone together and hand out awards to people who did something great. We also take our
         badminton quite seriously.
       </PhotoWithBluePanel>
+      <Reels />
       <section className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-panel bg-card px-panel-x py-[clamp(26px,3vw,44px)]">
         <div>
           <h3>Looking for a job?</h3>
